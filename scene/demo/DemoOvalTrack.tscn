@@ -160,87 +160,79 @@ _meshLength = 2.5
 _material = ExtResource("7_q4wfj")
 _flowAxis = 2
 
-[node name="tp0" type="MeshInstance3D" parent="railProfile" unique_id=1820431643 node_paths=PackedStringArray("EditableProfile")]
+[node name="tp0" type="MeshInstance3D" parent="railProfile" unique_id=1820431643]
 script = ExtResource("6_4x5h1")
-EditableProfile = NodePath("..")
 "horizontal length [m]" = 10.0
 "gradient [permille]" = 0.0
 
-[node name="tp1" type="MeshInstance3D" parent="railProfile" unique_id=1716903696 node_paths=PackedStringArray("_prevPiece", "EditableProfile")]
+[node name="tp1" type="MeshInstance3D" parent="railProfile" unique_id=1716903696 node_paths=PackedStringArray("_prevPiece")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp0")
 _prevTerminal = 1
-EditableProfile = NodePath("..")
 Type = 3
 "r [m]" = -10.0
 "L [m]" = 10.0
 "gradient [permille]" = 0.0
 "cant [mm]" = 200.0
 
-[node name="tp2" type="MeshInstance3D" parent="railProfile" unique_id=492550768 node_paths=PackedStringArray("_prevPiece", "EditableProfile")]
+[node name="tp2" type="MeshInstance3D" parent="railProfile" unique_id=492550768 node_paths=PackedStringArray("_prevPiece")]
 transform = Transform3D(0.8775826, 0, 0.47942552, -1.4901161e-08, 1, -7.842566e-09, -0.47942555, 7.450581e-09, 0.87758255, -1.6371404, 0, -19.752876)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp1")
 _prevTerminal = 1
-EditableProfile = NodePath("..")
 Type = 2
 "r [m]" = -10.0
 "theta [deg]" = 122.704
 "gradient [permille]" = 0.0
 "cant [mm]" = 200.0
 
-[node name="tp3" type="MeshInstance3D" parent="railProfile" unique_id=293381305 node_paths=PackedStringArray("_nextPiece", "EditableProfile")]
+[node name="tp3" type="MeshInstance3D" parent="railProfile" unique_id=293381305 node_paths=PackedStringArray("_nextPiece")]
 transform = Transform3D(1, 3.759952e-09, -3.695488e-06, -2.0872514e-08, 1, 1.0930489e-08, 3.784895e-06, -1.4333065e-08, 1, -20.82595, 4.3629052e-07, -10.000037)
 script = ExtResource("6_4x5h1")
 _nextPiece = NodePath("../tp2")
 _nextTerminal = 1
-EditableProfile = NodePath("..")
 Type = 3
 "r [m]" = 10.0
 "L [m]" = 10.0
 "gradient [permille]" = 0.0
 "cant [mm]" = 200.0
 
-[node name="tp4" type="MeshInstance3D" parent="railProfile" unique_id=1826472640 node_paths=PackedStringArray("_prevPiece", "EditableProfile")]
+[node name="tp4" type="MeshInstance3D" parent="railProfile" unique_id=1826472640 node_paths=PackedStringArray("_prevPiece")]
 transform = Transform3D(-1, 3.759952e-09, 3.695488e-06, 2.0872514e-08, 1, -1.0930489e-08, -3.784895e-06, -1.4333065e-08, -1, -20.82595, 4.3629052e-07, -10.000037)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp3")
-EditableProfile = NodePath("..")
 "horizontal length [m]" = 10.0
 "gradient [permille]" = 0.0
 
-[node name="tp5" type="MeshInstance3D" parent="railProfile" unique_id=322536586 node_paths=PackedStringArray("_prevPiece", "EditableProfile")]
+[node name="tp5" type="MeshInstance3D" parent="railProfile" unique_id=322536586 node_paths=PackedStringArray("_prevPiece")]
 transform = Transform3D(-1, 3.759952e-09, 3.695488e-06, 2.0872514e-08, 1, -1.0930489e-08, -3.784895e-06, -1.4333065e-08, -1, -20.825987, 5.455954e-07, -3.71933e-05)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp4")
 _prevTerminal = 1
-EditableProfile = NodePath("..")
 Type = 3
 "r [m]" = -10.0
 "L [m]" = 10.0
 "gradient [permille]" = 0.0
 "cant [mm]" = 200.0
 
-[node name="tp6" type="MeshInstance3D" parent="railProfile" unique_id=485303926 node_paths=PackedStringArray("_prevPiece", "EditableProfile")]
+[node name="tp6" type="MeshInstance3D" parent="railProfile" unique_id=485303926 node_paths=PackedStringArray("_prevPiece")]
 transform = Transform3D(-0.87758434, 7.450581e-09, -0.47942227, 0, 1, -7.4281568e-09, 0.47942224, -2.2351742e-08, -0.87758434, -19.188883, 6.180279e-07, 9.752846)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp5")
 _prevTerminal = 1
-EditableProfile = NodePath("..")
 Type = 2
 "r [m]" = -10.0
 "theta [deg]" = 122.704
 "gradient [permille]" = 0.0
 "cant [mm]" = 200.0
 
-[node name="tp7" type="MeshInstance3D" parent="railProfile" unique_id=2099583385 node_paths=PackedStringArray("_prevPiece", "_nextPiece", "EditableProfile")]
+[node name="tp7" type="MeshInstance3D" parent="railProfile" unique_id=2099583385 node_paths=PackedStringArray("_prevPiece", "_nextPiece")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("6_4x5h1")
 _prevPiece = NodePath("../tp0")
 _nextPiece = NodePath("../tp6")
 _nextTerminal = 1
-EditableProfile = NodePath("..")
 Type = 3
 "r [m]" = 10.0
 "L [m]" = 10.0

@@ -8,6 +8,26 @@ using RailGeneration.Common;
 [Tool]
 public partial class EditableTrackPiece : TrackPiece
 {
+    // [IMPORTANT] enforce hierarchy constraint
+    public override string[] _GetConfigurationWarnings()
+    {
+        Node parent = GetParent();
+        if(parent is not EditableRailProfile)
+        {
+            string[] s = ["EditableTrackPiece should be a child of EditableRailProfile"];
+            return s;
+        }
+        else { return null; }
+    }
+
+    private EditableRailProfile GetParentEditableRailProfile()
+    {
+        Node parent = GetParent();
+
+        if(parent is EditableRailProfile erp) { return erp; }
+        else { return null; }
+    }
+
     public enum TrackType { Line, VerticalCurve, HorizontalCurve, Clothoid };
 
     // parameters describing curve
@@ -38,7 +58,6 @@ public partial class EditableTrackPiece : TrackPiece
     private float _bakedPitch_rad;
     private float _bakedBank_rad;
 
-    private EditableRailProfile _editableProfile;
     private TrackType _type;
     private Mesh _generatedMesh;
 
@@ -55,27 +74,9 @@ public partial class EditableTrackPiece : TrackPiece
     [Export] private TrackPiece _nextPiece;
     [Export] private Terminal _nextTerminal;
 
-    [ExportToolButton("Regenerate Mesh")]
-    private Callable _toolBtn_regenerateMesh => Callable.From(RegenerateMesh);
+    [ExportToolButton("Update Mesh")]
+    private Callable _toolBtn_updateMesh => Callable.From(UpdateMesh);
 
-    [Export] private EditableRailProfile EditableProfile
-    {
-        get { return _editableProfile; }
-        set
-        {
-            UnsubscribeProfile();
-
-            _editableProfile = value;
-
-            // subscribe events
-            if(_editableProfile != null)
-            {
-                _editableProfile.ProfileUpdated += RegenerateMesh;
-                _editableProfile.ProfileDeleted += UnsubscribeProfile;
-            }
-        }
-    }
-    
     [Export] private TrackType Type
     {
         get { return _type; }
@@ -101,25 +102,16 @@ public partial class EditableTrackPiece : TrackPiece
         if(_nextPiece != null) { Snap(Terminal.Final, _nextPiece, _nextTerminal); }
     }
 
-    private void RegenerateMesh()
+    private void UpdateMesh()
     {
-        if(_editableProfile == null || _editableProfile.Profile == null) { return; }
+        EditableRailProfile erp = GetParentEditableRailProfile();
 
-        Bake(); // pre-calculates TotalLength, InitialPose, FinalPose
-        GenerateMesh(_editableProfile.Profile, _editableProfile.SamplingDistance_m);
-        Mesh.SurfaceSetMaterial(0, EditableProfile.Material);
-    }
-    
-    private void UnsubscribeProfile()
-    {
-        // unsubscribe events
-        if(_editableProfile != null)
+        if(erp != null && erp.Profile != null)
         {
-            _editableProfile.ProfileUpdated -= RegenerateMesh;
-            _editableProfile.ProfileDeleted -= UnsubscribeProfile;
+            Bake(); // pre-calculates TotalLength, InitialPose, FinalPose
+            GenerateMesh(erp.Profile, erp.SamplingDistance_m);
+            Mesh.SurfaceSetMaterial(0, erp.Material);
         }
-
-        _editableProfile = null;
     }
 
     private void AddProperty(Array<Dictionary> properties, string name)
@@ -226,22 +218,16 @@ public partial class EditableTrackPiece : TrackPiece
         }
     }
 
-    public override void _EnterTree()
+    public override void _Ready()
     {
         // prevent redundant mesh generation
-        if(Mesh == null) { RegenerateMesh(); }
+        if(Mesh == null) { UpdateMesh(); }
 
         if(!Engine.IsEditorHint())
         {
             Link(Terminal.Initial, _prevPiece, _prevTerminal);
             Link(Terminal.Final, _nextPiece, _nextTerminal);
         }
-    }
-    
-    public override void _ExitTree()
-    {
-        base._ExitTree();
-        UnsubscribeProfile();
     }
 
     protected override void _Bake()
@@ -268,8 +254,12 @@ public partial class EditableTrackPiece : TrackPiece
             break;
         }
 
+        // pitch
         _bakedPitch_rad = MathF.Atan(_params[(int)Param.Gradient] / 1000);
-        _bakedBank_rad = MathF.Asin(_params[(int)Param.Cant] / _editableProfile.Gauge_mm);
+
+        // bank
+        float gauge_mm = GetParentEditableRailProfile().Gauge_mm;
+        _bakedBank_rad = MathF.Asin(_params[(int)Param.Cant] / gauge_mm);
     }
 
     protected override float CalculateTotalLength()
@@ -321,11 +311,11 @@ public partial class EditableTrackPiece : TrackPiece
             Pose[] poses = { InitialPose, FinalPose };
             float[] cumulativeDistances = { 0, TotalLength };
 
-            Mesh = RailMeshGenerator.GenerateMesh(_editableProfile.Profile, poses, cumulativeDistances);
+            Mesh = RailMeshGenerator.GenerateMesh(profile, poses, cumulativeDistances);
         }
         else
         {
-            base.GenerateMesh(_editableProfile.Profile, _editableProfile.SamplingDistance_m);
+            base.GenerateMesh(profile, ds);
         }
     }
 }

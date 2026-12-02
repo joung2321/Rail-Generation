@@ -1,18 +1,14 @@
 namespace RailGeneration;
 
 using Godot;
-using System;
 
 [Tool]
 public partial class EditableRailProfile : Node
 {
-    public event Action ProfileUpdated;
-    public event Action ProfileDeleted;
-
-    private RailProfile _profile; // null before _EnterTree() is called
+    private RailProfile _profile; // null before _Ready() is called
 
     [ExportToolButton("Apply Changes")]
-    private Callable _toolBtn_applyChanges => Callable.From(UpdateProfile);
+    private Callable _toolBtn_applyChanges => Callable.From(ApplyChanges);
 
     // mesh
     [Export] private ArrayMesh _seamlessMesh;
@@ -35,38 +31,47 @@ public partial class EditableRailProfile : Node
     public float SamplingDistance_m => _samplingDistance_meter;
 
     /// <summary>
-    /// This property is null before _EnterTree() is called.
+    /// This property is null before _Ready() is called.
     /// </summary>
     public RailProfile Profile => _profile;
 
-    private void UpdateProfile()
+    private void ApplyChanges()
     {
+        // update profile
         if(_seamlessMesh != null)
         {
-            FresnelIntegral.Approximate(_fresnelIntegralSize);
-            
+            // mesh
             _profile.TargetZ = _targetZ;
             _profile.AllowedError = _allowedError;
             _profile.MeshLength = _meshLength;
 
+            // material
             _profile.FlowAxis = _flowAxis;
+
+            // procedural generation
             _profile.Gauge_mm = _duplicateProfile? _gauge_millimeter: 0;
+            FresnelIntegral.Approximate(_fresnelIntegralSize);
 
             _profile.ExtractProfileFrom(_seamlessMesh.ResourcePath);
         }
         else { _profile.Clear(); }
-        
-        ProfileUpdated?.Invoke();
+
+        // regenerate mesh of child track pieces
+        int childCount = GetChildCount();
+        for(int i=0; i<childCount; i++)
+        {
+            if(GetChild(i) is TrackPiece tp)
+            {
+                tp.Bake();
+                tp.GenerateMesh(_profile, _samplingDistance_meter);
+                tp.Mesh.SurfaceSetMaterial(0, _material);
+            }
+        }
     }
 
-    public override void _EnterTree()
+    public override void _Ready()
     {
         _profile = new RailProfile();
-        UpdateProfile();
-    }
-
-    public override void _ExitTree()
-    {
-        ProfileDeleted?.Invoke();
+        ApplyChanges();
     }
 }
