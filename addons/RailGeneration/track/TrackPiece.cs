@@ -129,12 +129,16 @@ public abstract partial class TrackPiece : MeshInstance3D
         {
             if(Prev.Prev == this) { Prev.Prev = null; }
             if(Prev.Next == this) { Prev.Next = null; }
+
+            Prev = null;
         }
 
         if(terminal == Terminal.Final && Next != null)
         {
             if(Next.Prev == this) { Next.Prev = null; }
             if(Next.Next == this) { Next.Next = null; }
+            
+            Next = null;
         }
     }
 
