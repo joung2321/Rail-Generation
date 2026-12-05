@@ -8,10 +8,12 @@ public partial class Turnout : Area3D
 {
     public enum Leg { None, Approach, Main, Branch };
 
-    private PhysicsShapeQueryParameters3D query;
-    private bool _shouldQuery = false;
     private Leg _currentRoute = Leg.None;
+
+    // query
+    private bool _shouldQuery = false;
     private Leg _requestedRoute = Leg.None;
+    private PhysicsShapeQueryParameters3D query;
 
     private TrackPiece _a, _m, _b; // approach, main, branch
     private Terminal _aTerminal, _mTerminal, _bTerminal;
@@ -20,7 +22,6 @@ public partial class Turnout : Area3D
 
     public void SetLeg(Leg leg, TrackPiece track, Terminal terminal)
     {
-        GD.Print($"set leg: {track.Name} as {leg}");
         switch(leg)
         {
             case Leg.Approach:
@@ -53,10 +54,11 @@ public partial class Turnout : Area3D
     public void RequestSwitching(Leg route)
     {
         if(_a == null || _m == null || _b == null
-        || route == Leg.None || route == Leg.Approach) { return; }
+        || route == Leg.None || route == Leg.Approach
+        || route == _currentRoute) { return; }
 
-        _requestedRoute = route;
         _shouldQuery = true;
+        _requestedRoute = route;
     }
 
     /// <summary>
@@ -99,7 +101,6 @@ public partial class Turnout : Area3D
             break;
         }
 
-        _shouldQuery = false;
         _currentRoute = _requestedRoute;
     }
 
@@ -147,6 +148,10 @@ public partial class Turnout : Area3D
 
             Array<Dictionary> intersections = spaceState.IntersectShape(query);
             if(intersections.Count == 0) { ProcessSwitching(); }
+
+            // clear query
+            _shouldQuery = false;
+            _requestedRoute = Leg.None;
         }
     }
 }
