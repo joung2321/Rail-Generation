@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://bi8vpe0kt61ug"]
+
+[ext_resource type="Script" uid="uid://c7qja7m4ojdwa" path="res://addons/RailGeneration/editableTrack/EditableTurnout.cs" id="1_4got5"]
+[ext_resource type="Script" uid="uid://bi5crq44dgrbq" path="res://scene/demo/DemoTurnout.cs" id="1_gx8wu"]
+[ext_resource type="Script" uid="uid://bsbnb68lw8w43" path="res://addons/RailGeneration/utility/FpsCamera.cs" id="1_ki8uo"]
+[ext_resource type="Script" uid="uid://c5fg2rshfhm7i" path="res://addons/RailGeneration/editableTrack/EditableRailProfile.cs" id="2_e7g2g"]
+[ext_resource type="ArrayMesh" uid="uid://b3wodsyilvsl5" path="res://resource/rp.obj" id="3_ki8uo"]
+[ext_resource type="Material" uid="uid://cy7slxbuqkvnk" path="res://resource/rp_mat.tres" id="4_gx8wu"]
+[ext_resource type="Script" uid="uid://d14dsian1e2t1" path="res://addons/RailGeneration/editableTrack/EditableTrackPiece.cs" id="5_ki8uo"]
+[ext_resource type="Theme" uid="uid://d0r7yxoahu8q7" path="res://scene/demo/LargeText.tres" id="8_rq1t5"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_lhnqc"]
+size = Vector3(2, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhnqc"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebggj"]
+
+[node name="DemoTurnout" type="Node3D" unique_id=1266728759 node_paths=PackedStringArray("_initialTrack", "_train", "_turnout1", "_turnout2", "_derailmentMessage")]
+script = ExtResource("1_gx8wu")
+_initialTrack = NodePath("railProfile/tp0")
+_train = NodePath("train")
+_turnout1 = NodePath("turnouts/to1")
+_turnout2 = NodePath("turnouts/to2")
+_derailmentMessage = NodePath("CanvasLayer/derailmentMessage")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1225212264]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1137861778]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 10, 16, -10)
+script = ExtResource("1_ki8uo")
+
+[node name="train" type="Node3D" parent="." unique_id=468213946]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="train" unique_id=361045902]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_lhnqc")
+
+[node name="Area3D" type="Area3D" parent="train" unique_id=1518336428]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="train/Area3D" unique_id=1171087659]
+shape = SubResource("BoxShape3D_lhnqc")
+
+[node name="railProfile" type="Node3D" parent="." unique_id=613126716]
+script = ExtResource("2_e7g2g")
+_seamlessMesh = ExtResource("3_ki8uo")
+_meshLength = 2.5
+_material = ExtResource("4_gx8wu")
+_flowAxis = 2
+
+[node name="tp0" type="MeshInstance3D" parent="railProfile" unique_id=1926017933]
+script = ExtResource("5_ki8uo")
+"horizontal length [m]" = 10.0
+"gradient [permille]" = 0.0
+
+[node name="tp1" type="MeshInstance3D" parent="railProfile" unique_id=2133110641 node_paths=PackedStringArray("_prevPiece")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp0")
+_prevTerminal = 1
+"horizontal length [m]" = 10.0
+"gradient [permille]" = 0.0
+
+[node name="Label3D" type="Label3D" parent="railProfile/tp1" unique_id=1608900691]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 2, 0, 0)
+text = "Turnout #1"
+font_size = 128
+
+[node name="tp2" type="MeshInstance3D" parent="railProfile" unique_id=233470385 node_paths=PackedStringArray("_prevPiece")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp1")
+_prevTerminal = 1
+Type = 2
+"r [m]" = 10.0
+"theta [deg]" = 180.0
+"gradient [permille]" = 0.0
+"cant [mm]" = 0.0
+
+[node name="tp3" type="MeshInstance3D" parent="railProfile" unique_id=179993077 node_paths=PackedStringArray("_prevPiece")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 0, -20)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp2")
+_prevTerminal = 1
+"horizontal length [m]" = 10.0
+"gradient [permille]" = 0.0
+
+[node name="tp4" type="MeshInstance3D" parent="railProfile" unique_id=1588034101 node_paths=PackedStringArray("_prevPiece")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 0, -10)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp3")
+_prevTerminal = 1
+"horizontal length [m]" = 10.0
+"gradient [permille]" = 0.0
+
+[node name="Label3D2" type="Label3D" parent="railProfile/tp4" unique_id=1518587268]
+transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.3113416e-07, -5.7320566e-15, 2, 0, 0)
+text = "Turnout #2"
+font_size = 128
+
+[node name="tp5" type="MeshInstance3D" parent="railProfile" unique_id=1850464262 node_paths=PackedStringArray("_prevPiece", "_nextPiece")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 0, 0)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp4")
+_prevTerminal = 1
+_nextPiece = NodePath("../tp0")
+Type = 2
+"r [m]" = 10.0
+"theta [deg]" = 180.0
+"gradient [permille]" = 0.0
+"cant [mm]" = 0.0
+
+[node name="tp0_b" type="MeshInstance3D" parent="railProfile" unique_id=1545700469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -10)
+script = ExtResource("5_ki8uo")
+_prevTerminal = 1
+Type = 2
+"r [m]" = 10.0
+"theta [deg]" = 90.0
+"gradient [permille]" = 0.0
+"cant [mm]" = 0.0
+
+[node name="tp4_b" type="MeshInstance3D" parent="railProfile" unique_id=553162546 node_paths=PackedStringArray("_prevPiece", "_nextPiece")]
+transform = Transform3D(1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, 1, 20, -0.01, -9.999999)
+script = ExtResource("5_ki8uo")
+_prevPiece = NodePath("../tp4")
+_nextPiece = NodePath("../tp0_b")
+_nextTerminal = 1
+Type = 2
+"r [m]" = -10.0
+"theta [deg]" = 90.0
+"gradient [permille]" = 0.0
+"cant [mm]" = 0.0
+
+[node name="turnouts" type="Node3D" parent="." unique_id=1743881749]
+
+[node name="to1" type="Area3D" parent="turnouts" unique_id=1651305558 node_paths=PackedStringArray("_approachPiece", "_mainPiece", "_branchPiece")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+script = ExtResource("1_4got5")
+_approachPiece = NodePath("../../railProfile/tp0")
+_approachTerminal = 1
+_mainPiece = NodePath("../../railProfile/tp1")
+_branchPiece = NodePath("../../railProfile/tp0_b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="turnouts/to1" unique_id=312545926]
+shape = SubResource("BoxShape3D_ebggj")
+
+[node name="to2" type="Area3D" parent="turnouts" unique_id=1624203468 node_paths=PackedStringArray("_approachPiece", "_mainPiece", "_branchPiece")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 0, -10)
+script = ExtResource("1_4got5")
+_approachPiece = NodePath("../../railProfile/tp4")
+_mainPiece = NodePath("../../railProfile/tp3")
+_mainTerminal = 1
+_branchPiece = NodePath("../../railProfile/tp4_b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="turnouts/to2" unique_id=949274322]
+shape = SubResource("BoxShape3D_ebggj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2131219209]
+
+[node name="guide" type="PanelContainer" parent="CanvasLayer" unique_id=1656116900]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -154.5
+offset_right = 235.0
+offset_bottom = 154.5
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/guide" unique_id=322828479]
+layout_mode = 2
+text = "# Controls
+- Camera
+Move : WASD, Ctrl, Space
+
+- Reverser
+Forward : Up (↑)
+Neutral : Left / Right (←/→)
+Reverse : Down (↓)
+
+- Turnout
+Switch Turnout #1: 1
+Switch Turnout #2: 2"
+
+[node name="derailmentMessage" type="Label" parent="CanvasLayer" unique_id=1323449401]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_rq1t5")
+text = "Derailed!
+Press R to reload the current scene."
+horizontal_alignment = 1
